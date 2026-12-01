@@ -6,6 +6,10 @@ Midnight Pantry is a timed platformer. Move with A/D or the arrow keys, jump wit
 
 The Player checks its ground contacts before jumping. Its kick reaches in the direction the cat is facing. A Kickable item receives an impulse and reports its first kick to GameController. HUD matches the item against the rows in its checklist and marks the matching icon.
 
+## Week 10 game plan
+<img width="2087" height="1280" alt="989f4dc84d953ae295e4500778c01cff" src="https://github.com/user-attachments/assets/aad68d62-414d-4ef4-a8d4-f5da941a9fe0" />
+
+
 ## Devlogs
 ### Milestone 1
 During playtesting, I noticed that kicked items could fly out of the room. I first suspected the kick impulse was too strong, so I changed the values in script from (7, 5) to (4, 3). Th items fly a shorter distance, but the player could still walk off the edge. I realized that reducing the impulse only changed how far the item flew, didn't create a boundary fot the level. I added two narrow BoxCollider2D components to the midnight Pantry object, one at each side of the room, and left Is Trigger unchecked so they would act as solid barriers. In Player.cs(), the game finds a nearby item with TryGetComponent<Kickable>() and calls Kickable.Kick(), that methos applies the impulse with Rigidbody2D.AddForce(force, ForceMode2D.Impulse). The side colliders now stop both the player and kicked items from leaving the scene.
