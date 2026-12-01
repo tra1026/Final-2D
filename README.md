@@ -8,7 +8,9 @@ The Player checks its ground contacts before jumping. Its kick reaches in the di
 
 ## Week 10 game plan
 <img width="2087" height="1280" alt="989f4dc84d953ae295e4500778c01cff" src="https://github.com/user-attachments/assets/aad68d62-414d-4ef4-a8d4-f5da941a9fe0" />
-
+I added an ItemRarity enum and assigned the burger to Common, the donut to Uncommon, and the cheese to Rare. I tested all three and confirmed that kicking each item increased only its matching counter.
+I moved the rarity counters to the top-left corner of the HUD, gave each one a different color, and added a dark blue background. I also widened the Uncommon text box so its count would stay on the same line.
+I created an ExplosionVFX prefab with a one-shot animation, a sound effect, and a TimedDestroy script to clean it up after playback. My next step is to connect it to item collisions so it plays when a kicked item hits the ground.
 
 ## Devlogs
 ### Milestone 1
