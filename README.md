@@ -17,7 +17,8 @@ I created an ExplosionVFX prefab with a one-shot animation, a sound effect, and 
 During playtesting, I noticed that kicked items could fly out of the room. I first suspected the kick impulse was too strong, so I changed the values in script from (7, 5) to (4, 3). Th items fly a shorter distance, but the player could still walk off the edge. I realized that reducing the impulse only changed how far the item flew, didn't create a boundary fot the level. I added two narrow BoxCollider2D components to the midnight Pantry object, one at each side of the room, and left Is Trigger unchecked so they would act as solid barriers. In Player.cs(), the game finds a nearby item with TryGetComponent<Kickable>() and calls Kickable.Kick(), that methos applies the impulse with Rigidbody2D.AddForce(force, ForceMode2D.Impulse). The side colliders now stop both the player and kicked items from leaving the scene.
 
 ### Milestone 2
-TODO.
+When I playtesting the game, I noticed that some food exploded almost right away after I pressed Space, especially when it was close to a platform. I could see the cat's kick animation, but the food sometimes disappeared before I could tell which direction it had been kicked. I first tried adding a short delay between the kick and the explosion. That gave the food time to fly, but it could still explode in midair without hitting anything. I then tried triggering the explosion only when the food hit the floor or a platform. Afterward, I did serveral playtest, I saw that an item could hit the side wall without exploding. After comparing those versions, I decided the food needed a short window to launch, followed by an explosion triggered by an actual collision. 
+So in the final version, Kickable.Kick() marks the items as kicked, switches its Rigidbody2D from kinematic to dynamic, and gives it an intial velocity upward and in the direction the cat is facing. For the first 0.15 seconds after the kick, the item cannot exploder, which gives it time to leave the surface it was on. After that, TryExplodeOnImpact() responds to a collision by spawning ExplosionVFX at the contact point and destroying the food. Walking into an item still pushes it without triggering the explosion, because the item has not been marked as kicked. 
 
 ## Playtesting Reports
 ### Milestone 1
@@ -35,10 +36,15 @@ Bugs:
 
 ### Milestone 2
 #### Report 1
-TODO.
+https://lapizz.itch.io/final-2d-milestone-2
+I was able to kick the donut and check it off the list, but I ran into a problem with the two-tile platform that holds the sandwich and shrimp. When I jumped onto the platform, the cat sometimes landed directly on top of the food, and pressing Space from that position didn't register a hit. While trying to get into position. I pushed hte shrimp against the side wall and couldn't line up a kick. I think making the platform one tile or moving one of the foods to a different playform would be better. That would give the cat more room to land beside the food and line up a kick.
 
 #### Report 2
-TODO.
+https://demippp.itch.io/demis-final-milestone-2
+I kicked the cupcake and pizza, and both were checked off. The results correctly showed 3 points for one common and uncommon item.
+Bugs:
+1. The cat falls off either end of the purple floor. From the starting position, hold A to walk off the left edge or D to walk off the right edge. Once the cat steps past the floor, it falls out of view while the timer keeps running. After falling off the right side, I couldn’t return by holding A. Adding a barrier at both ends or respawning the cat after a fall would let the player continue the round.
+2. Reload did not restart the round aftre a fall. I let the timer expire after falling off the right edge and clicked reload twice. The results screen stayed open bothe times. Only refreshing the itch.io page can start a new round.
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)

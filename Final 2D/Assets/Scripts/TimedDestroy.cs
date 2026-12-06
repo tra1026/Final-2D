@@ -4,4 +4,10 @@ using UnityEngine;
 // Use this to remove your explosion VFX when they're done playing.
 public class TimedDestroy : MonoBehaviour
 {
+    private void Start()
+    {
+        AudioClip clip = GetComponent<AudioSource>()?.clip;
+        float lifetime = clip != null ? clip.length : 1f;
+        Destroy(gameObject, lifetime);
+    }
 }

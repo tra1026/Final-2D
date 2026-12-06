@@ -9,10 +9,10 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - CatPlayer
   - Water
   - UI
-  - 
+  - KickableItem
   - 
   - 
   - 
@@ -47,3 +47,4 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  m_MigratedRenderPipelines: []

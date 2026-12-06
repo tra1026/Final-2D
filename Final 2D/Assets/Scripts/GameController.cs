@@ -2,6 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+public enum ItemRarity
+{
+    Common,
+    Uncommon,
+    Rare
+
+}
+
 public class GameController : MonoBehaviour
 {
     [SerializeField] private HUD _hud;
@@ -9,6 +17,9 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameOverUI _gameOverUI;
     [SerializeField] private Player _player;
     [SerializeField] private float _maxTimeSeconds;
+    [SerializeField] private AudioClip _backgroundMusic;
+    [SerializeField, Range(0f, 1f)] private float _musicVolume = 0.25f;
+    private AudioSource _musicSource;
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
@@ -52,6 +63,7 @@ public class GameController : MonoBehaviour
         _gameOverUI.gameObject.SetActive(false);
 
         SetGameEnabled(true);
+        PlayBackgroundMusic();
 
         _commonPoints = 0;
         _uncommonPoints = 0;
@@ -60,6 +72,25 @@ public class GameController : MonoBehaviour
 
         _timeRemaining = _maxTimeSeconds;
         _hud.UpdateTimerText(_timeRemaining);
+    }
+
+    private void PlayBackgroundMusic()
+    {
+        if (_backgroundMusic == null)
+            return;
+
+        if (_musicSource == null)
+        {
+            _musicSource = gameObject.AddComponent<AudioSource>();
+            _musicSource.playOnAwake = false;
+            _musicSource.loop = true;
+            _musicSource.spatialBlend = 0f;
+            _musicSource.clip = _backgroundMusic;
+            _musicSource.volume = _musicVolume;
+        }
+
+        if (!_musicSource.isPlaying)
+            _musicSource.Play();
     }
 
     // ------------------------------------------------------------------------
@@ -90,10 +121,22 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     // You will need to ADD PARAMETERS to this method to represent the GameObject
     //  kicked and the rarity of that object.
-    public void Kicked(GameObject item)
+    public void Kicked(GameObject item, ItemRarity rarity)
     {
         if (!_runGame) return;
-        _commonPoints++;
+        switch (rarity)
+        {
+            case ItemRarity.Common:
+                _commonPoints++;
+                break;
+            case ItemRarity.Uncommon:
+                _uncommonPoints++;
+                break;
+            case ItemRarity.Rare:
+                _rarePoints++;
+                break;
+        }
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
         _hud.KickedItem(item);
     }
 }
